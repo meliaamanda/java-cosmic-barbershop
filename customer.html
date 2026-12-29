@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BARBERO — Booking Barbershop</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header class="navbar">
+        <a class="logo" href="#home">BARB<span>E</span>RO</a>
+        <nav>
+            <a href="#home">Home</a>
+            <a href="#services">Services</a>
+            <a href="#barbers">Barbers</a>
+            <a href="#gallery">Gallery</a>
+            <a href="#booking">Booking</a>
+        </nav>
+        <div class="nav-actions">
+            <button class="icon-btn" onclick="toggleTheme()" title="Ganti tema">☾</button>
+            <a class="btn btn-gold small" href="#booking">Book Now</a>
+        </div>
+    </header>
+
+    <main>
+        <section id="home" class="hero">
+            <div class="hero-overlay"></div>
+            <div class="hero-content">
+                <p class="eyebrow">PREMIUM BARBERSHOP EXPERIENCE</p>
+                <h1>LOOK SHARP.<br><span>FEEL CONFIDENT.</span></h1>
+                <p class="hero-text">Temukan gaya terbaikmu dengan barber profesional, layanan premium, dan pengalaman booking yang praktis.</p>
+                <div class="hero-buttons">
+                    <a href="#booking" class="btn btn-gold">Book an Appointment →</a>
+                    <a href="#services" class="btn btn-outline">Explore Services</a>
+                </div>
+                <div class="hero-stats">
+                    <div><strong>4.9★</strong><small>Customer Rating</small></div>
+                    <div><strong>5+</strong><small>Professional Barbers</small></div>
+                    <div><strong>1K+</strong><small>Happy Customers</small></div>
+                </div>
+            </div>
+        </section>
+
+        <section id="services" class="section">
+            <div class="section-heading">
+                <div><p class="eyebrow">OUR SERVICES</p><h2>Choose Your Style</h2></div>
+                <p>Layanan pilihan untuk membuat penampilanmu semakin percaya diri.</p>
+            </div>
+            <div class="service-grid" id="serviceList"></div>
+        </section>
+
+        <section id="barbers" class="section section-dark">
+            <div class="section-heading">
+                <div><p class="eyebrow">OUR TEAM</p><h2>Meet The Barbers</h2></div>
+                <p>Pilih barber favoritmu dan dapatkan gaya yang sesuai dengan karaktermu.</p>
+            </div>
+            <div class="barber-grid" id="barberList"></div>
+        </section>
+
+        <section id="gallery" class="section">
+            <div class="section-heading">
+                <div><p class="eyebrow">OUR WORK</p><h2>Fresh Cuts</h2></div>
+                <p>Beberapa inspirasi gaya dari BARBERO.</p>
+            </div>
+            <div class="gallery-grid">
+                <div class="gallery-item tall"><img src="https://images.unsplash.com/photo-1503951914875-452162b0f3f1?auto=format&fit=crop&w=900&q=80" alt="Barbershop"></div>
+                <div class="gallery-item"><img src="https://images.unsplash.com/photo-1621605815971-fbc98d665033?auto=format&fit=crop&w=900&q=80" alt="Haircut"></div>
+                <div class="gallery-item"><img src="https://images.unsplash.com/photo-1622288432450-277d0fef5ed9?auto=format&fit=crop&w=900&q=80" alt="Barber"></div>
+                <div class="gallery-item wide"><img src="https://images.unsplash.com/photo-1599351431202-1e0f0137899a?auto=format&fit=crop&w=1200&q=80" alt="Barber styling"></div>
+            </div>
+        </section>
+
+        <section class="quote-section">
+            <div class="quote-mark">“</div>
+            <h2>Good hair. Good mood.<br>Great day.</h2>
+            <p>— BARBERO EXPERIENCE —</p>
+        </section>
+
+        <section id="booking" class="section booking-section">
+            <div class="section-heading">
+                <div><p class="eyebrow">APPOINTMENT</p><h2>Book Your Seat</h2></div>
+                <p>Pilih layanan, barber, tanggal, dan jam yang tersedia.</p>
+            </div>
+
+            <div class="booking-layout">
+                <form id="bookingForm" class="booking-card">
+                    <div class="step">
+                        <div class="step-title"><span>01</span><h3>Your Information</h3></div>
+                        <div class="form-grid">
+                            <label>Nama Lengkap<input id="customerName" type="text" placeholder="Contoh: Daffa Ramadhan" required></label>
+                            <label>No. WhatsApp<input id="customerPhone" type="tel" placeholder="08xxxxxxxxxx" required></label>
+                        </div>
+                    </div>
+
+                    <div class="step">
+                        <div class="step-title"><span>02</span><h3>Select Service</h3></div>
+                        <div id="serviceChoices" class="choice-grid"></div>
+                    </div>
+
+                    <div class="step">
+                        <div class="step-title"><span>03</span><h3>Select Barber</h3></div>
+                        <div id="barberChoices" class="choice-grid"></div>
+                    </div>
+
+                    <div class="step">
+                        <div class="step-title"><span>04</span><h3>Date & Time</h3></div>
+                        <label>Tanggal<input id="bookingDate" type="date" required></label>
+                        <div class="time-grid" id="timeChoices"></div>
+                    </div>
+
+                    <button class="btn btn-gold full" type="submit">CONFIRM BOOKING →</button>
+                </form>
+
+                <aside class="summary-card">
+                    <p class="eyebrow">BOOKING SUMMARY</p>
+                    <h3>Your Appointment</h3>
+                    <div class="summary-line"><span>Service</span><strong id="summaryService">-</strong></div>
+                    <div class="summary-line"><span>Barber</span><strong id="summaryBarber">-</strong></div>
+                    <div class="summary-line"><span>Date</span><strong id="summaryDate">-</strong></div>
+                    <div class="summary-line"><span>Time</span><strong id="summaryTime">-</strong></div>
+                    <div class="summary-total"><span>Total</span><strong id="summaryPrice">Rp0</strong></div>
+                    <div class="availability-note">● Jam hijau = tersedia &nbsp; ● Abu-abu = sudah dipesan</div>
+                </aside>
+            </div>
+        </section>
+
+        <section class="section status-section">
+            <div class="status-box">
+                <div>
+                    <p class="eyebrow">CHECK BOOKING</p>
+                    <h2>Already booked?</h2>
+                    <p>Masukkan Booking ID untuk melihat status appointment kamu.</p>
+                </div>
+                <div class="status-form">
+                    <input id="checkId" type="text" placeholder="Contoh: BRB-10245">
+                    <button class="btn btn-gold" onclick="checkBooking()">Check Status</button>
+                </div>
+                <div id="statusResult"></div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="logo">BARB<span>E</span>RO</div>
+        <p>Premium barber experience for your best look.</p>
+        <p>© 2026 BARBERO. All rights reserved.</p>
+        <a href="admin.html" class="admin-link">Owner Login →</a>
+    </footer>
+
+    <div id="successModal" class="modal">
+        <div class="modal-content">
+            <button class="modal-close" onclick="closeModal()">×</button>
+            <div class="success-icon">✓</div>
+            <p class="eyebrow">BOOKING CONFIRMED</p>
+            <h2>Your seat is reserved.</h2>
+            <p>Booking ID kamu:</p>
+            <div class="booking-id" id="newBookingId">BRB-00000</div>
+            <div id="confirmationDetails" class="confirmation-details"></div>
+            <button class="btn btn-gold full" onclick="closeModal()">Done</button>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

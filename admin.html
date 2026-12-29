@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BARBERO — Owner Dashboard</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="admin-body admin-locked">
+    <aside class="sidebar">
+        <a class="logo" href="admin.html">BARB<span>E</span>RO</a>
+        <div class="owner-profile">
+            <div class="owner-avatar">A</div>
+            <div><strong>Admin Owner</strong><small>Barbero Main Store</small></div>
+        </div>
+        <p class="side-label">MAIN MENU</p>
+        <a class="side-link active" href="#dashboard"><span class="side-icon">⌂</span><span>Overview</span></a>
+        <a class="side-link" href="#bookings"><span class="side-icon">◷</span><span>Bookings</span><b id="sidePending">0</b></a>
+        <a class="side-link" href="#calendar"><span class="side-icon">▣</span><span>Calendar</span></a>
+        <p class="side-label">MANAGEMENT</p>
+        <a class="side-link" href="#barbers"><span class="side-icon">✂</span><span>Barbers</span></a>
+        <a class="side-link" href="#services"><span class="side-icon">◇</span><span>Services</span></a>
+        <a class="side-link" href="#analytics"><span class="side-icon">↗</span><span>Analytics</span></a>
+        <div class="sidebar-bottom">
+            <a class="side-link" href="customer.html"><span class="side-icon">↩</span><span>Customer Site</span></a>
+            <button class="side-link logout-link" type="button" onclick="logoutAdmin()"><span class="side-icon">⇥</span><span>Logout</span></button>
+        </div>
+    </aside>
+
+    <main class="admin-main">
+        <header class="admin-top">
+            <div>
+                <div class="breadcrumb">Dashboard <span>/</span> Overview</div>
+                <h1>Good morning, Admin <span class="wave">👋</span></h1>
+                <p class="top-subtitle">Berikut ringkasan aktivitas barbershop kamu hari ini.</p>
+            </div>
+            <div class="admin-top-right">
+                <button class="top-icon" title="Notifications">♧<span class="notification-dot"></span></button>
+                <button class="top-icon" onclick="toggleTheme()" title="Ganti tema">☾</button>
+                <div class="owner-avatar large">A</div>
+            </div>
+        </header>
+
+        <section id="dashboard" class="dashboard-section">
+            <div class="dashboard-cards">
+                <div class="metric-card premium">
+                    <div class="metric-top"><span>Total Revenue</span><div class="metric-icon">Rp</div></div>
+                    <strong id="totalRevenue">Rp0</strong>
+                    <div class="metric-bottom"><span class="trend up">↗</span><span>Confirmed & completed</span></div>
+                </div>
+                <div class="metric-card">
+                    <div class="metric-top"><span>Total Bookings</span><div class="metric-icon">◷</div></div>
+                    <strong id="totalBookings">0</strong>
+                    <div class="metric-bottom"><span class="trend up">↗</span><span>All appointments</span></div>
+                </div>
+                <div class="metric-card">
+                    <div class="metric-top"><span>Today's Bookings</span><div class="metric-icon">▣</div></div>
+                    <strong id="todayBookings">0</strong>
+                    <div class="metric-bottom"><span class="trend neutral">•</span><span>Appointments today</span></div>
+                </div>
+                <div class="metric-card">
+                    <div class="metric-top"><span>Pending</span><div class="metric-icon alert">!</div></div>
+                    <strong id="pendingBookings">0</strong>
+                    <div class="metric-bottom"><span class="trend wait">●</span><span>Need confirmation</span></div>
+                </div>
+            </div>
+
+            <div class="dashboard-grid">
+                <div class="panel schedule-panel">
+                    <div class="panel-head">
+                        <div><p class="eyebrow">TODAY</p><h2>Today's Schedule</h2></div>
+                        <a href="#bookings">View all →</a>
+                    </div>
+                    <div id="todaySchedule" class="schedule-list"></div>
+                </div>
+                <div class="panel performance-panel">
+                    <div class="panel-head">
+                        <div><p class="eyebrow">PERFORMANCE</p><h2>Booking Overview</h2></div>
+                        <span class="period-pill">Live</span>
+                    </div>
+                    <div class="fake-chart">
+                        <div class="chart-value"><strong id="chartBookingTotal">0</strong><small>bookings recorded</small></div>
+                        <div class="chart-bars" id="chartBars"></div>
+                        <div class="chart-days"><span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span><span>Sun</span></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="bookings" class="admin-section">
+            <div class="admin-section-head">
+                <div><p class="eyebrow">APPOINTMENTS</p><h2>Booking Management</h2><p class="section-note">Kelola semua appointment customer dari satu tempat.</p></div>
+                <div class="head-actions"><button class="filter-pill active">All</button><button class="filter-pill">Pending</button><button class="btn btn-dark small" onclick="renderAdmin()">↻ Refresh</button></div>
+            </div>
+            <div class="table-card">
+                <div class="table-toolbar"><strong>Recent Bookings</strong><span id="bookingCountLabel">0 bookings</span></div>
+                <div class="table-wrap">
+                    <table>
+                        <thead><tr><th>BOOKING</th><th>CUSTOMER</th><th>SERVICE</th><th>BARBER</th><th>DATE / TIME</th><th>STATUS</th><th>ACTION</th></tr></thead>
+                        <tbody id="bookingTable"></tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <section id="calendar" class="admin-section">
+            <div class="admin-section-head">
+                <div><p class="eyebrow">SCHEDULE</p><h2>Booking Calendar</h2><p class="section-note">Lihat jadwal booking berdasarkan tanggal.</p></div>
+                <div class="calendar-nav"><button onclick="changeMonth(-1)">‹</button><strong id="calendarTitle"></strong><button onclick="changeMonth(1)">›</button></div>
+            </div>
+            <div class="calendar-card"><div class="calendar-grid" id="calendarGrid"></div></div>
+        </section>
+
+        <section id="barbers" class="admin-section">
+            <div class="admin-section-head"><div><p class="eyebrow">TEAM</p><h2>Barber Management</h2><p class="section-note">Pantau barber dan status ketersediaan mereka.</p></div><button class="btn btn-dark small" type="button" onclick="openBarberForm()">+ Add Barber</button></div>
+            <div class="admin-list-grid" id="adminBarbers"></div>
+        </section>
+
+        <section id="services" class="admin-section">
+            <div class="admin-section-head"><div><p class="eyebrow">MENU</p><h2>Service Management</h2><p class="section-note">Atur layanan dan harga yang tersedia untuk customer.</p></div><button class="btn btn-dark small" type="button" onclick="openServiceForm()">+ Add Service</button></div>
+            <div class="admin-list-grid" id="adminServices"></div>
+        </section>
+
+        <section id="analytics" class="admin-section">
+            <div class="admin-section-head"><div><p class="eyebrow">INSIGHTS</p><h2>Business Analytics</h2><p class="section-note">Ringkasan layanan dan performa barber.</p></div></div>
+            <div class="analytics-grid">
+                <div class="analytics-card"><div class="analytics-title"><h3>Popular Services</h3><span>Bookings</span></div><div id="serviceAnalytics"></div></div>
+                <div class="analytics-card"><div class="analytics-title"><h3>Barber Bookings</h3><span>Appointments</span></div><div id="barberAnalytics"></div></div>
+            </div>
+        </section>
+
+        <footer class="admin-footer">BARBERO OWNER PANEL <span>•</span> 2026</footer>
+    </main>
+
+
+
+    <section id="crudModal" class="crud-modal" aria-modal="true" role="dialog" aria-labelledby="crudTitle">
+        <div class="crud-dialog">
+            <div class="crud-modal-head"><h2 id="crudTitle">Tambah Data</h2><button type="button" class="crud-close" onclick="closeCrudModal()">&times;</button></div>
+            <form id="crudForm" onsubmit="submitCrudForm(event)">
+                <input type="hidden" id="crudType"><input type="hidden" id="crudId">
+                <div id="barberFields">
+                    <label for="barberName">Nama Barber</label><input id="barberName" type="text" maxlength="100" required>
+                    <label for="barberRating">Rating</label><input id="barberRating" type="number" min="0" max="5" step="0.1" value="5.0" required>
+                    <label for="barberExperience">Pengalaman (tahun)</label><input id="barberExperience" type="number" min="0" max="60" value="1" required>
+                    <label for="barberPhoto">URL Foto (opsional)</label><input id="barberPhoto" type="url" placeholder="https://...">
+                    <label for="barberStatus">Status</label><select id="barberStatus"><option>Available</option><option>Unavailable</option></select>
+                </div>
+                <div id="serviceFields" hidden>
+                    <label for="serviceName">Nama Layanan</label><input id="serviceName" type="text" maxlength="100" required>
+                    <label for="servicePrice">Harga (Rupiah)</label><input id="servicePrice" type="number" min="0" step="1000" required>
+                    <label for="serviceIcon">Ikon</label><input id="serviceIcon" type="text" maxlength="8" value="✂">
+                    <label for="serviceDescription">Deskripsi</label><textarea id="serviceDescription" rows="3" maxlength="500"></textarea>
+                    <label for="serviceStatus">Status</label><select id="serviceStatus"><option>Active</option><option>Inactive</option></select>
+                </div>
+                <div class="crud-form-actions"><button type="button" class="btn btn-light" onclick="closeCrudModal()">Batal</button><button type="submit" class="btn btn-dark">Simpan Data</button></div>
+            </form>
+        </div>
+    </section>
+
+    <section id="adminLogin" class="admin-login-screen">
+        <div class="login-card">
+            <a class="logo login-logo" href="customer.html">BARB<span>E</span>RO</a>
+            <p class="login-eyebrow">OWNER ACCESS</p>
+            <h1>Welcome Back</h1>
+            <p class="login-description">Masuk untuk mengelola booking dan aktivitas Java Cosmic Barbershop.</p>
+            <form id="adminLoginForm" class="admin-login-form">
+                <label for="adminUsername">Username</label>
+                <input id="adminUsername" type="text" placeholder="Masukkan username" autocomplete="username" required>
+                <label for="adminPassword">Password</label>
+                <div class="password-field">
+                    <input id="adminPassword" type="password" placeholder="Masukkan password" autocomplete="current-password" required>
+                    <button type="button" class="password-toggle" onclick="toggleAdminPassword()">Lihat</button>
+                </div>
+                <p id="loginError" class="login-error" role="alert"></p>
+                <button class="btn btn-gold full login-submit" type="submit">LOGIN KE DASHBOARD</button>
+            </form>
+            <div class="login-demo">
+                <strong>Akun demo untuk pengujian</strong>
+                <span>Username: <b>admin</b></span>
+                <span>Password: <b>admin123</b></span>
+            </div>
+            <a class="login-back" href="customer.html">← Kembali ke halaman customer</a>
+        </div>
+    </section>
+
+    <script src="script.js"></script>
+    <script>
+    function renderOwnerExtras(){
+        const bookings=getBookings(), today=new Date().toISOString().split("T")[0];
+        const todayList=bookings.filter(b=>b.date===today && b.status!=="Cancelled").sort((a,b)=>a.time.localeCompare(b.time));
+        const box=document.getElementById("todaySchedule");
+        if(box) box.innerHTML=todayList.length ? todayList.slice(0,5).map(b=>`
+            <div class="schedule-item">
+                <div class="schedule-time">${esc(b.time)}</div>
+                <div class="schedule-main"><strong>${esc(b.name)}</strong><small>${esc(b.service)} · ${esc(b.barber)}</small></div>
+                <span class="status-badge ${b.status.toLowerCase()}">${esc(b.status)}</span>
+            </div>`).join("") : `<div class="empty-state">Belum ada appointment hari ini.</div>`;
+        const total=document.getElementById("chartBookingTotal"); if(total) total.textContent=bookings.length;
+        const bars=document.getElementById("chartBars");
+        const days=[];
+        for(let i=6;i>=0;i--){let d=new Date();d.setDate(d.getDate()-i);let key=d.toISOString().split("T")[0];days.push(bookings.filter(b=>b.date===key).length)}
+        const max=Math.max(1,...days);
+        if(bars) bars.innerHTML=days.map((n,i)=>`<div class="chart-bar-wrap"><div class="chart-bar" style="height:${Math.max(8,n/max*100)}%"><span>${n}</span></div></div>`).join("");
+        const pending=document.getElementById("sidePending"); if(pending) pending.textContent=bookings.filter(b=>b.status==="Pending").length;
+        const count=document.getElementById("bookingCountLabel"); if(count) count.textContent=bookings.length+" bookings";
+    }
+    const originalRenderAdmin=renderAdmin;
+    renderAdmin=function(){ originalRenderAdmin(); renderOwnerExtras(); };
+    document.addEventListener("DOMContentLoaded",()=>setTimeout(renderOwnerExtras,50));
+
+    // Login demo sisi frontend. Untuk produksi, autentikasi harus dilakukan melalui backend.
+    const ADMIN_USERNAME = "admin";
+    const ADMIN_PASSWORD = "admin123";
+
+    function showAdminDashboard(){
+        document.body.classList.remove("admin-locked");
+        document.getElementById("adminLogin").style.display = "none";
+        if (typeof loadCatalog === "function") loadCatalog();
+    }
+
+    function showAdminLogin(){
+        document.body.classList.add("admin-locked");
+        document.getElementById("adminLogin").style.display = "flex";
+    }
+
+    function toggleAdminPassword(){
+        const field = document.getElementById("adminPassword");
+        const button = document.querySelector(".password-toggle");
+        if (!field) return;
+        field.type = field.type === "password" ? "text" : "password";
+        if (button) button.textContent = field.type === "password" ? "Lihat" : "Sembunyikan";
+    }
+
+    function logoutAdmin(){
+        sessionStorage.removeItem("barberoAdminLoggedIn");
+        showAdminLogin();
+        document.getElementById("adminLoginForm").reset();
+        document.getElementById("loginError").textContent = "";
+    }
+
+    document.addEventListener("DOMContentLoaded", function(){
+        const form = document.getElementById("adminLoginForm");
+        if (sessionStorage.getItem("barberoAdminLoggedIn") === "true") {
+            showAdminDashboard();
+        } else {
+            showAdminLogin();
+        }
+        form.addEventListener("submit", function(event){
+            event.preventDefault();
+            const username = document.getElementById("adminUsername").value.trim();
+            const password = document.getElementById("adminPassword").value;
+            const error = document.getElementById("loginError");
+            if (username === ADMIN_USERNAME && password === ADMIN_PASSWORD) {
+                sessionStorage.setItem("barberoAdminLoggedIn", "true");
+                error.textContent = "";
+                showAdminDashboard();
+                form.reset();
+            } else {
+                error.textContent = "Username atau password salah. Silakan coba lagi.";
+            }
+        });
+    });
+
+    </script>
+</body>
+</html>
